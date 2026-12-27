@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commercial Bank of Ethiopia | Log in</title>
+  <link rel="stylesheet" href="style.css?v=3" />
+</head>
+<body>
+  <div class="app-screen">
+    <header class="top-bar">
+      <button type="button" class="icon-circle" id="notifBtn" aria-label="Notifications">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+          <path d="M13.73 21a2 2 0 01-3.46 0" />
+        </svg>
+      </button>
+
+      <div class="lang-pill">
+        <select id="langSelect" aria-label="Language">
+          <option value="en" selected>English</option>
+          <option value="am">አማርኛ</option>
+        </select>
+      </div>
+
+      <button type="button" class="icon-circle" id="appsBtn" aria-label="More options">
+        <span class="dots-grid" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+      </button>
+    </header>
+
+    <main class="login-main">
+      <div class="cbe-orb" aria-label="CBE">
+        <img src="logo.jpg?v=3" alt="CBE Logo" />
+      </div>
+
+      <h1 class="brand-gold" id="brandGold">Commercial Bank of Ethiopia</h1>
+      <p class="brand-sub" id="brandSub">COMMERCIAL BANK OF ETHIOPIA</p>
+      <div class="divider"></div>
+      <h2 class="welcome-label" id="welcomeText">Welcome</h2>
+
+      <form id="loginForm" class="login-form">
+        <div class="field-box">
+          <span class="field-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z" />
+            </svg>
+          </span>
+          <input type="tel" id="phone" placeholder="Phone" required />
+        </div>
+
+        <div class="field-box">
+          <span class="field-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17 9h-1V7a4 4 0 00-8 0v2H7a2 2 0 00-2 2v8a2 2 0 002 2h10a2 2 0 002-2v-8a2 2 0 00-2-2zm-7-2a2 2 0 014 0v2h-4V7z" />
+            </svg>
+          </span>
+          <input type="password" id="pin" placeholder="PIN" required />
+        </div>
+
+        <button type="submit" class="login-cta" id="loginBtn">Log in</button>
+      </form>
+    </main>
+  </div>
+
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <p class="loading-text" id="loadingText">Loading...</p>
+  </div>
+
+  <script src="app.js?v=7"></script>
+</body>
+</html>
