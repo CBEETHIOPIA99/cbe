@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2FA Device Verification</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f7f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    /* Logo Section */
+    .logo-wrapper {
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 20px;
+      background: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      padding: 12px;
+    }
+
+    .logo-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    /* Bank Title */
+    .bank-name-en {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #2b2b2b;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .bank-name-am {
+      font-size: 13px;
+      color: #777;
+      margin-bottom: 30px;
+    }
+
+    /* Heading */
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #7d2f88;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: #666;
+      line-height: 1.5;
+      margin-bottom: 28px;
+    }
+
+    /* OTP Box Container */
+    .otp-card {
+      background: #ffffff;
+      padding: 24px 16px;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      margin-bottom: 24px;
+    }
+
+    .otp-inputs {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .otp-inputs input {
+      width: 48px;
+      height: 54px;
+      border: 1px solid #e0dbe3;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 600;
+      color: #333;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .otp-inputs input:focus {
+      border-color: #7d2f88;
+      box-shadow: 0 0 0 3px rgba(125, 47, 136, 0.12);
+    }
+
+    /* Continue Button */
+    .btn-continue {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: #d6b8e0; /* Disabled color */
+      cursor: not-allowed;
+      transition: background-color 0.2s;
+      margin-bottom: 24px;
+    }
+
+    .btn-continue.active {
+      background-color: #7d2f88; /* Active color */
+      cursor: pointer;
+    }
+
+    .btn-continue.active:hover {
+      background-color: #65226e;
+    }
+
+    /* Footer Resend Text */
+    .resend-text {
+      font-size: 14px;
+      color: #777;
+    }
+
+    .resend-text span {
+      color: #7d2f88;
+      font-weight: 600;
+    }
+
+    .resend-link {
+      color: #7d2f88;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Logo -->
+    <div class="logo-wrapper">
+      <!-- እዚህ ጋር የሎጎዎን ሊንክ ወይም የፋይል ስም ያስገቡ -->
+      <img src="logo.png" alt="Bank Logo">
+    </div>
+
+    <!-- Bank Name -->
+    <div class="bank-name-en">Commercial Bank of Ethiopia</div>
+    <div class="bank-name-am">የኢትዮጵያ ንግድ ባንክ</div>
+
+    <!-- Title & Instructions -->
+    <h1>2FA Device Verification</h1>
+    <p class="subtitle">Enter the 6-digit SMS code sent to<br>your phone.</p>
+
+    <!-- 6-Digit Input Form -->
+    <form id="otpForm">
+      <div class="otp-card">
+        <div class="otp-inputs">
+          <input type="text" inputmode="numeric" maxlength="1" required>
+          <input type="text" inputmode="numeric" maxlength="1" required>
+          <input type="text" inputmode="numeric" maxlength="1" required>
+          <input type="text" inputmode="numeric" maxlength="1" required>
+          <input type="text" inputmode="numeric" maxlength="1" required>
+          <input type="text" inputmode="numeric" maxlength="1" required>
+        </div>
+      </div>
+
+      <button type="submit" id="continueBtn" class="btn-continue" disabled>Continue</button>
+    </form>
+
+    <!-- Resend Timer -->
+    <div class="resend-text" id="resendContainer">
+      Didn't get a code? Resend in: <span id="timer">40s</span>
+    </div>
+  </div>
+
+  <script>
+    const inputs = document.querySelectorAll('.otp-inputs input');
+    const continueBtn = document.getElementById('continueBtn');
+    const form = document.getElementById('otpForm');
+
+    // ወደ ቀጣዩ ሳጥን በራስ-ሰር እንዲሄድ እና ቁልፉን እንዲያበራ
+    inputs.forEach((input, index) => {
+      input.addEventListener('input', (e) => {
+        // ቁጥር ብቻ እንዲቀበል
+        input.value = input.value.replace(/[^0-9]/g, '');
+
+        if (input.value && index < inputs.length - 1) {
+          inputs[index + 1].focus();
+        }
+        checkInputs();
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !input.value && index > 0) {
+          inputs[index - 1].focus();
+        }
+      });
+    });
+
+    function checkInputs() {
+      const allFilled = Array.from(inputs).every(inp => inp.value.length === 1);
+      if (allFilled) {
+        continueBtn.disabled = false;
+        continueBtn.classList.add('active');
+      } else {
+        continueBtn.disabled = true;
+        continueBtn.classList.remove('active');
+      }
+    }
+
+    // ፎርሙ ሲላክ (Submit)
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const code = Array.from(inputs).map(inp => inp.value).join('');
+      alert('ያስገቡት ኮድ: ' + code);
+    });
+
+    // የ40 ሰከንድ ቆጣሪ (Countdown Timer)
+    let timeLeft = 40;
+    const timerEl = document.getElementById('timer');
+    const resendContainer = document.getElementById('resendContainer');
+
+    const countdown = setInterval(() => {
+      timeLeft--;
+      timerEl.textContent = timeLeft + 's';
+
+      if (timeLeft <= 0) {
+        clearInterval(countdown);
+        resendContainer.innerHTML = `Didn't get a code? <a class="resend-link" onclick="location.reload()">Resend Code</a>`;
+      }
+    }, 1000);
+  </script>
+
+</body>
+</html>
