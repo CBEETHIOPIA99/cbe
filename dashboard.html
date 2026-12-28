@@ -1,249 +1,220 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Demo Wallet Dashboard</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-    body {
-      background: #efeaf4;
-      display: flex;
-      justify-content: center;
-      min-height: 100vh;
-    }
-    .phone {
-      width: 100%;
-      max-width: 420px;
-      min-height: 100vh;
-      background: #f6f3f9;
-      display: flex;
-      flex-direction: column;
-    }
-    .top-purple {
-      background: #6c2d7c;
-      color: #fff;
-      padding: 18px 16px 76px;
-    }
-    .top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 14px;
-    }
-    .hello {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.18);
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 13px;
-    }
-    .card-wrap {
-      margin: -60px 14px 0;
-      background: #141518;
-      color: #fff;
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 10px 24px rgba(20, 21, 24, 0.22);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-    }
-    .card-brand {
-      font-size: 13px;
-      color: #e5c158;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-    .balance-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 24px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-    .eye-btn {
-      background: none;
-      border: 0;
-      color: #fff;
-      font-size: 18px;
-      cursor: pointer;
-    }
-    .acct-meta {
-      font-size: 12px;
-      color: #c8c8d0;
-      display: flex;
-      justify-content: space-between;
-    }
-    .sheet {
-      margin-top: 14px;
-      background: #fbf9fd;
-      border-top-left-radius: 24px;
-      border-top-right-radius: 24px;
-      padding: 14px 16px 28px;
-      flex: 1;
-    }
-    .handle {
-      width: 44px;
-      height: 5px;
-      border-radius: 999px;
-      background: #d8b44c;
-      margin: 0 auto 16px;
-    }
-    .mini-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      text-align: center;
-      margin-bottom: 16px;
-    }
-    .mini-item {
-      font-size: 12px;
-      color: #4b4652;
-    }
-    .mini-circle {
-      width: 44px;
-      height: 44px;
-      margin: 0 auto 6px;
-      border-radius: 50%;
-      background: #efe9f5;
-      border: 1px solid #dfd5ea;
-      display: grid;
-      place-items: center;
-      font-size: 16px;
-    }
-    .transfer-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: #f1ecf6;
-      border-radius: 14px;
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-    .transfer-btn {
-      padding: 14px 10px;
-      border: 0;
-      background: transparent;
-      font-size: 14px;
-      font-weight: 600;
-      color: #3a3342;
-      cursor: pointer;
-    }
-    .transfer-btn:first-child {
-      border-right: 1px solid #dfd5ea;
-    }
-    .tiles {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .tile {
-      background: #f2edf7;
-      border-radius: 16px;
-      padding: 20px 12px;
-      text-align: center;
-      color: #3a3342;
-      font-size: 14px;
-      font-weight: 500;
-    }
-    .tile span {
-      display: block;
-      font-size: 22px;
-      margin-bottom: 8px;
-    }
-    .footer-link {
-      text-align: center;
-      margin-top: 20px;
-    }
-    .footer-link a {
-      color: #6c2d7c;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-    }
-  </style>
-</head>
-<body>
-  <div class="phone">
-    <div class="top-purple">
-      <div class="top-row">
-        <div class="hello">
-          <div class="badge">DW</div>
-          <div>
-            <div style="font-size: 11px; opacity: 0.85;">Hello,</div>
-            <div id="userLabel" style="font-weight: 600;">Demo User</div>
-          </div>
-        </div>
-        <div>EN • 🔔</div>
-      </div>
-    </div>
+import 'package:flutter/material.dart';
 
-    <div class="card-wrap">
-      <div class="card-brand">Demo Wallet • Savings</div>
-      <div class="balance-row">
-        <span id="balanceText">*** *** ETB</span>
-        <button class="eye-btn" id="toggleEye" type="button" aria-label="Toggle balance">👁</button>
-      </div>
-      <div class="acct-meta">
-        <span>Account 1********5908</span>
-        <span>Demo Mode</span>
-      </div>
-    </div>
+void main() {
+  runApp(const MaterialApp(
+    debugShowCheckedModeBanner: false,
+    home: CbeMockHomeScreen(),
+  ));
+}
 
-    <div class="sheet">
-      <div class="handle"></div>
+class CbeMockHomeScreen extends StatelessWidget {
+  const CbeMockHomeScreen({super.key});
 
-      <div class="mini-row">
-        <div class="mini-item"><div class="mini-circle">💬</div>Feedback</div>
-        <div class="mini-item"><div class="mini-circle">⇄</div>Bill-Share</div>
-        <div class="mini-item"><div class="mini-circle">🕒</div>Schedules</div>
-        <div class="mini-item"><div class="mini-circle">✓</div>Receipt</div>
-      </div>
+  @override
+  Widget build(BuildContext context) {
+    const primaryPurple = Color(0xFF6B21A8);
+    const cardDark = Color(0xFF232026);
+    const tileBg = Color(0xFFF3EFF6);
 
-      <div class="transfer-bar">
-        <button class="transfer-btn" type="button">↑ Wallet Transfer</button>
-        <button class="transfer-btn" type="button">↓ Receive</button>
-      </div>
+    return Scaffold(
+      backgroundColor: primaryPurple,
+      body: SafeArea(
+        child: Column(
+          children: [
+            // Top greeting bar
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              child: Row(
+                children: [
+                  const CircleAvatar(
+                    backgroundColor: Colors.white24,
+                    child: Text('88', style: TextStyle(color: Colors.white)),
+                  ),
+                  const SizedBox(width: 10),
+                  const Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Hello,', style: TextStyle(color: Colors.white70, fontSize: 12)),
+                      Text(
+                        'Demo User',
+                        style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
+                      ),
+                    ],
+                  ),
+                  const Spacer(),
+                  _topIcon(Icons.language),
+                  const SizedBox(width: 8),
+                  _topIcon(Icons.refresh),
+                  const SizedBox(width: 8),
+                  _topIcon(Icons.search),
+                ],
+              ),
+            ),
 
-      <div class="tiles">
-        <div class="tile"><span>📞</span>Airtime</div>
-        <div class="tile"><span>🔁</span>Other Transfers</div>
-        <div class="tile"><span>👛</span>Wallet Pay</div>
-        <div class="tile"><span>🧾</span>Bills &amp; Utilities</div>
-      </div>
+            // Balance Card
+            Container(
+              margin: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(
+                color: cardDark,
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: const Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Demo Bank UI',
+                    style: TextStyle(color: Colors.amber, fontWeight: FontWeight.w600),
+                  ),
+                  SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Text(
+                        '*** *** ETB',
+                        style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
+                      ),
+                      SizedBox(width: 8),
+                      Icon(Icons.visibility_off, color: Colors.white70, size: 18),
+                    ],
+                  ),
+                  SizedBox(height: 12),
+                  Text('Saving Account 1*********0000', style: TextStyle(color: Colors.white70)),
+                  SizedBox(height: 4),
+                  Text('Demo • 00:00', style: TextStyle(color: Colors.white54, fontSize: 12)),
+                ],
+              ),
+            ),
 
-      <div class="footer-link">
-        <a href="./index.html">Back to Start</a>
-      </div>
-    </div>
-  </div>
+            const SizedBox(height: 16),
 
-  <script>
-    const eyeBtn = document.getElementById("toggleEye");
-    const balanceText = document.getElementById("balanceText");
-    let shown = false;
+            // Main White Sheet
+            Expanded(
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: const BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+                ),
+                child: Column(
+                  children: [
+                    Container(
+                      width: 40,
+                      height: 4,
+                      margin: const EdgeInsets.only(bottom: 16),
+                      decoration: BoxDecoration(
+                        color: Colors.amber,
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                    ),
+                    // Quick icons row
+                    const Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      children: [
+                        _MiniAction(icon: Icons.chat_bubble_outline, label: 'Feedback'),
+                        _MiniAction(icon: Icons.call_split, label: 'Bill-Share'),
+                        _MiniAction(icon: Icons.schedule, label: 'Schedules'),
+                        _MiniAction(icon: Icons.check, label: 'Receipt'),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+                    // Transfer / Receive row
+                    Row(
+                      children: [
+                        Expanded(child: _wideButton(Icons.arrow_upward, 'Transfer', tileBg)),
+                        const SizedBox(width: 10),
+                        Expanded(child: _wideButton(Icons.arrow_downward, 'Receive', tileBg)),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    // Grid actions
+                    Expanded(
+                      child: GridView.count(
+                        crossAxisCount: 2,
+                        mainAxisSpacing: 10,
+                        crossAxisSpacing: 10,
+                        childAspectRatio: 1.8,
+                        children: const [
+                          _GridTile(icon: Icons.phone, label: 'Airtime'),
+                          _GridTile(icon: Icons.sync, label: 'Other Transfers'),
+                          _GridTile(icon: Icons.account_balance_wallet, label: 'Wallet'),
+                          _GridTile(icon: Icons.receipt_long, label: 'Bills & Utilities'),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
-    eyeBtn.addEventListener("click", () => {
-      shown = !shown;
-      balanceText.textContent = shown ? "0.00 ETB" : "*** *** ETB";
-    });
+  static Widget _topIcon(IconData icon) {
+    return Container(
+      padding: const EdgeInsets.all(6),
+      decoration: const BoxDecoration(color: Colors.white24, shape: BoxShape.circle),
+      child: Icon(icon, color: Colors.white, size: 18),
+    );
+  }
 
-    const phone = localStorage.getItem("cbe_demo_phone");
-    if (phone) {
-      document.getElementById("userLabel").textContent = phone;
-    }
-  </script>
-</body>
-</html>
+  static Widget _wideButton(IconData icon, String label, Color bg) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 14),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(12)),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(icon, size: 18, color: Colors.black87),
+          const SizedBox(width: 8),
+          Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
+        ],
+      ),
+    );
+  }
+}
+
+class _MiniAction extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  const _MiniAction({required this.icon, required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        CircleAvatar(
+          backgroundColor: const Color(0xFFF3EFF6),
+          child: Icon(icon, color: Colors.black87, size: 20),
+        ),
+        const SizedBox(height: 6),
+        Text(label, style: const TextStyle(fontSize: 12)),
+      ],
+    );
+  }
+}
+
+class _GridTile extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  const _GridTile({required this.icon, required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: const Color(0xFFF3EFF6),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(icon, color: const Color(0xFF3B0764), size: 26),
+          const SizedBox(height: 8),
+          Text(label, style: const TextStyle(fontWeight: FontWeight.w500)),
+        ],
+      ),
+    );
+  }
+}
