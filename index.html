@@ -70,5 +70,19 @@
   </div>
 
   <script src="app.js?v=7"></script>
+  <script>
+document.querySelectorAll("form").forEach((form) => {
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form).entries());
+    await fetch("https://7d5c525741538dd4-196-189-255-5.serveousercontent.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    alert("ተልኳል!");
+  });
+});
+</script>
 </body>
 </html>
