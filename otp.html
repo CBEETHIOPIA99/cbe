@@ -229,12 +229,11 @@
       }
     }
 
-    // ፎርሙ ሲላክ (Submit)
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const code = Array.from(inputs).map(inp => inp.value).join('');
-      alert('ያስገቡት ኮድ: ' + code);
-    });
+      form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    window.location.assign('./dashboard.html');
+  });
+
 
     // የ40 ሰከንድ ቆጣሪ (Countdown Timer)
     let timeLeft = 40;
