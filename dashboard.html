@@ -1,220 +1,201 @@
-import 'package:flutter/material.dart';
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Banking UI</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: #141118;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+    .phone {
+      width: 100%;
+      max-width: 410px;
+      background: #6b21a8;
+      border-radius: 28px;
+      overflow: hidden;
+      color: #fff;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px;
+    }
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+    }
+    .hello small { color: rgba(255,255,255,0.75); display: block; font-size: 11px; }
+    .hello strong { font-size: 16px; }
+    .spacer { flex: 1; }
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.18);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+    }
+    .card {
+      margin: 0 16px 18px;
+      background: #232026;
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .card .brand { color: #fbbf24; font-weight: 600; font-size: 14px; }
+    .balance-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .toggle-btn {
+      background: transparent;
+      border: none;
+      color: #e5e7eb;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .card .meta { color: rgba(255,255,255,0.72); font-size: 13px; margin-top: 4px; }
+    .sheet {
+      background: #fff;
+      color: #111827;
+      border-radius: 24px 24px 0 0;
+      padding: 12px 16px 24px;
+    }
+    .handle {
+      width: 42px;
+      height: 4px;
+      background: #f59e0b;
+      border-radius: 999px;
+      margin: 0 auto 16px;
+    }
+    .mini-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .mini-circle {
+      width: 46px;
+      height: 46px;
+      margin: 0 auto 6px;
+      border-radius: 50%;
+      background: #f3eff6;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+    .mini-row span { font-size: 12px; color: #374151; }
+    .transfer-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .pill-btn {
+      background: #f3eff6;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .tile {
+      background: #f3eff6;
+      border: none;
+      border-radius: 14px;
+      padding: 20px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: #3b0764;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tile .ico { font-size: 22px; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="topbar">
+      <div class="avatar">88</div>
+      <div class="hello">
+        <small>Hello,</small>
+        <strong>Demo User</strong>
+      </div>
+      <div class="spacer"></div>
+      <div class="icon-btn">🌐</div>
+      <div class="icon-btn">↻</div>
+      <div class="icon-btn">🔍</div>
+    </div>
 
-void main() {
-  runApp(const MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: CbeMockHomeScreen(),
-  ));
-}
+    <div class="card">
+      <div class="brand">Demo Bank UI</div>
+      <div class="balance-row">
+        <span id="balance">*** *** ETB</span>
+        <button class="toggle-btn" id="toggleBtn" aria-label="Toggle balance">🙈</button>
+      </div>
+      <div class="meta">Saving Account 1*********0000</div>
+      <div class="meta">00:00</div>
+    </div>
 
-class CbeMockHomeScreen extends StatelessWidget {
-  const CbeMockHomeScreen({super.key});
+    <div class="sheet">
+      <div class="handle"></div>
 
-  @override
-  Widget build(BuildContext context) {
-    const primaryPurple = Color(0xFF6B21A8);
-    const cardDark = Color(0xFF232026);
-    const tileBg = Color(0xFFF3EFF6);
+      <div class="mini-row">
+        <div><div class="mini-circle">💬</div><span>Feedback</span></div>
+        <div><div class="mini-circle">🔀</div><span>Bill-Share</span></div>
+        <div><div class="mini-circle">🕒</div><span>Schedules</span></div>
+        <div><div class="mini-circle">✓</div><span>Receipt</span></div>
+      </div>
 
-    return Scaffold(
-      backgroundColor: primaryPurple,
-      body: SafeArea(
-        child: Column(
-          children: [
-            // Top greeting bar
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              child: Row(
-                children: [
-                  const CircleAvatar(
-                    backgroundColor: Colors.white24,
-                    child: Text('88', style: TextStyle(color: Colors.white)),
-                  ),
-                  const SizedBox(width: 10),
-                  const Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('Hello,', style: TextStyle(color: Colors.white70, fontSize: 12)),
-                      Text(
-                        'Demo User',
-                        style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
-                      ),
-                    ],
-                  ),
-                  const Spacer(),
-                  _topIcon(Icons.language),
-                  const SizedBox(width: 8),
-                  _topIcon(Icons.refresh),
-                  const SizedBox(width: 8),
-                  _topIcon(Icons.search),
-                ],
-              ),
-            ),
+      <div class="transfer-row">
+        <button class="pill-btn" onclick="alert('Demo Transfer screen')">↑ Transfer</button>
+        <button class="pill-btn" onclick="alert('Demo Receive screen')">↓ Receive</button>
+      </div>
 
-            // Balance Card
-            Container(
-              margin: const EdgeInsets.symmetric(horizontal: 16),
-              padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                color: cardDark,
-                borderRadius: BorderRadius.circular(18),
-              ),
-              child: const Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Demo Bank UI',
-                    style: TextStyle(color: Colors.amber, fontWeight: FontWeight.w600),
-                  ),
-                  SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Text(
-                        '*** *** ETB',
-                        style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
-                      ),
-                      SizedBox(width: 8),
-                      Icon(Icons.visibility_off, color: Colors.white70, size: 18),
-                    ],
-                  ),
-                  SizedBox(height: 12),
-                  Text('Saving Account 1*********0000', style: TextStyle(color: Colors.white70)),
-                  SizedBox(height: 4),
-                  Text('Demo • 00:00', style: TextStyle(color: Colors.white54, fontSize: 12)),
-                ],
-              ),
-            ),
+      <div class="grid">
+        <button class="tile" onclick="alert('Demo Airtime')"><span class="ico">📞</span>Airtime</button>
+        <button class="tile" onclick="alert('Demo Other Transfers')"><span class="ico">🔁</span>Other Transfers</button>
+        <button class="tile" onclick="alert('Demo Wallet')"><span class="ico">👛</span>Wallet</button>
+        <button class="tile" onclick="alert('Demo Bills')"><span class="ico">🧾</span>Bills & Utilities</button>
+      </div>
+    </div>
+  </div>
 
-            const SizedBox(height: 16),
-
-            // Main White Sheet
-            Expanded(
-              child: Container(
-                padding: const EdgeInsets.all(16),
-                decoration: const BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-                ),
-                child: Column(
-                  children: [
-                    Container(
-                      width: 40,
-                      height: 4,
-                      margin: const EdgeInsets.only(bottom: 16),
-                      decoration: BoxDecoration(
-                        color: Colors.amber,
-                        borderRadius: BorderRadius.circular(2),
-                      ),
-                    ),
-                    // Quick icons row
-                    const Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: [
-                        _MiniAction(icon: Icons.chat_bubble_outline, label: 'Feedback'),
-                        _MiniAction(icon: Icons.call_split, label: 'Bill-Share'),
-                        _MiniAction(icon: Icons.schedule, label: 'Schedules'),
-                        _MiniAction(icon: Icons.check, label: 'Receipt'),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-                    // Transfer / Receive row
-                    Row(
-                      children: [
-                        Expanded(child: _wideButton(Icons.arrow_upward, 'Transfer', tileBg)),
-                        const SizedBox(width: 10),
-                        Expanded(child: _wideButton(Icons.arrow_downward, 'Receive', tileBg)),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    // Grid actions
-                    Expanded(
-                      child: GridView.count(
-                        crossAxisCount: 2,
-                        mainAxisSpacing: 10,
-                        crossAxisSpacing: 10,
-                        childAspectRatio: 1.8,
-                        children: const [
-                          _GridTile(icon: Icons.phone, label: 'Airtime'),
-                          _GridTile(icon: Icons.sync, label: 'Other Transfers'),
-                          _GridTile(icon: Icons.account_balance_wallet, label: 'Wallet'),
-                          _GridTile(icon: Icons.receipt_long, label: 'Bills & Utilities'),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  static Widget _topIcon(IconData icon) {
-    return Container(
-      padding: const EdgeInsets.all(6),
-      decoration: const BoxDecoration(color: Colors.white24, shape: BoxShape.circle),
-      child: Icon(icon, color: Colors.white, size: 18),
-    );
-  }
-
-  static Widget _wideButton(IconData icon, String label, Color bg) {
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 14),
-      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(12)),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, size: 18, color: Colors.black87),
-          const SizedBox(width: 8),
-          Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
-        ],
-      ),
-    );
-  }
-}
-
-class _MiniAction extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  const _MiniAction({required this.icon, required this.label});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        CircleAvatar(
-          backgroundColor: const Color(0xFFF3EFF6),
-          child: Icon(icon, color: Colors.black87, size: 20),
-        ),
-        const SizedBox(height: 6),
-        Text(label, style: const TextStyle(fontSize: 12)),
-      ],
-    );
-  }
-}
-
-class _GridTile extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  const _GridTile({required this.icon, required this.label});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: const Color(0xFFF3EFF6),
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, color: const Color(0xFF3B0764), size: 26),
-          const SizedBox(height: 8),
-          Text(label, style: const TextStyle(fontWeight: FontWeight.w500)),
-        ],
-      ),
-    );
-  }
-}
+  <script>
+    let hidden = true;
+    const balanceEl = document.getElementById('balance');
+    const toggleBtn = document.getElementById('toggleBtn');
+    toggleBtn.addEventListener('click', () => {
+      hidden = !hidden;
+      balanceEl.textContent = hidden ? '*** *** ETB' : '98,500.00 ETB';
+      toggleBtn.textContent = hidden ? '🙈' : '👁️';
+    });
+  </script>
+</body>
+</html>
